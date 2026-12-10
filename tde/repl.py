@@ -18,7 +18,7 @@ from tde.pipeline import run_chain, _split_outside_quotes
 from tde.secrets_gen import generate_passphrase, generate_password, generate_token
 from tde.strings import convert_timestamp, escape_text, generate_uuids, unescape_text
 from tde.analysis import format_inspect_report, inspect_data
-from tde.ui import TdeError, bold, cyan, dim, green, red, yellow
+from tde.ui import TdeError, bold, cyan, dim, ensure_utf8_stdio, green, red, yellow
 
 
 class TdeRepl(cmd.Cmd):
@@ -435,5 +435,6 @@ class TdeRepl(cmd.Cmd):
 
 def run_repl(*, alias_resolver: Optional[Callable[[str], Optional[str]]] = None) -> None:
     """Launch the TDE interactive REPL."""
+    ensure_utf8_stdio()
     repl = TdeRepl(alias_resolver=alias_resolver)
     repl.cmdloop()

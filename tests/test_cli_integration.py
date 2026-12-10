@@ -118,6 +118,14 @@ class TestCliIntegration(unittest.TestCase):
             self.assertEqual(r_repl.returncode, 0)
             self.assertIn("aGk=", r_repl.stdout)
 
+            # Simulate default Windows cp1252 pipe environment to ensure UTF-8 stdio stays safe
+            cp_env = dict(env)
+            cp_env["PYTHONIOENCODING"] = "cp1252"
+            cp_env["PYTHONUTF8"] = "0"
+            r_repl_cp = _run_tde(["repl"], stdin_data="encode hi\nexit\n", env=cp_env)
+            self.assertEqual(r_repl_cp.returncode, 0)
+            self.assertIn("aGk=", r_repl_cp.stdout)
+
     def test_batch_recursive_protect_plugin_and_bench_cli(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             cfg_dir = os.path.join(tmp, "cfg")

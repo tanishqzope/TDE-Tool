@@ -72,6 +72,17 @@ def cyan(t: str, *, stream: Optional[object] = None) -> str:
     return _c("36", t, stream=stream)
 
 
+def ensure_utf8_stdio() -> None:
+    """Reconfigure stdio streams to UTF-8 so non-ASCII text works on Windows cp1252."""
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        reconf = getattr(stream, "reconfigure", None)
+        if callable(reconf):
+            try:
+                reconf(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+
+
 def stderr(msg: str) -> None:
     """Write a line safely to stderr even on non-UTF-8 Windows consoles."""
     try:

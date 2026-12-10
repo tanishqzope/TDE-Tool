@@ -99,6 +99,7 @@ from tde.ui import (
     cyan,
     die,
     dim,
+    ensure_utf8_stdio,
     format_bytes,
     green,
     info,
@@ -1191,6 +1192,7 @@ def _expand_alias_argv(argv: List[str]) -> List[str]:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> None:
+    ensure_utf8_stdio()
     raw_argv = list(sys.argv[1:] if argv is None else argv)
     quiet = "-q" in raw_argv or "--quiet" in raw_argv
 

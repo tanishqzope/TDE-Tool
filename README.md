@@ -31,21 +31,21 @@
 
 | Category | Capabilities |
 |---|---|
-| 🔄 **Multi-Format Codecs** | `base64`, `base64url`, `hex`, `base32`, `base85`, `ascii85`, `binary`, `--url`, `--strict`, `--ignore-garbage` |
-| 🔑 **Hashing & Verification** | Streaming `md5`, `sha1`, `sha224`, `sha256`, `sha384`, `sha512`, `sha3_*`, `blake2b`, `blake2s`, `shake_*`, `crc32`, `adler32`, `--hmac`, `--all`, `--check` |
-| 🪪 **JWT Decoder** | `tde jwt` decodes headers/payloads, checks `exp`/`iat`/`nbf` validity, verifies `HS256`/`HS384`/`HS512` HMAC signatures |
-| 📋 **Clipboard Integration** | `-C` / `--copy` and `-P` / `--paste` across Windows, macOS, and Linux |
-| ✂️ **Escape & Unescape** | `url`, `html`, `xml`, `json`, `unicode`, `c`, `regex`, `shell` |
-| 🆔 **UUID Generator & Inspector** | UUID `v1`, `v3`, `v4`, `v5`, and RFC 9562 `v7`, plus `--inspect`, `--compact`, `--urn`, `--upper` |
-| ⏱️ **Timestamp Converter** | Auto-detect `s`/`ms`/`us`/`ns` epochs, ISO-8601, RFC 2822, timezones (`--tz`), relative deltas |
-| 🔍 **Auto-Detect** | `tde detect` and `tde decode -f auto` with confidence scoring & magic-byte checks |
-| 🗜️ **Compression** | `gzip`, `zlib`, `deflate`, `bz2`, `lzma` with `--max-size` decompression-bomb protection |
-| 🔐 **Password & Secret Gen** | CSPRNG passwords, diceware passphrases, and API tokens (`secrets` module + entropy bits) |
-| 🧩 **Chain & Batch** | `tde chain` multi-step pipelines (`--trace`), `--batch`/`--lines`, multi-file globs, JSON/CSV output |
-| 🖥️ **Interactive REPL** | `tde repl` with `$_` previous output chaining, `|` piping, `set format/algo`, `copy`/`paste` |
-| 📊 **Inspect, Diff & Bench** | `tde inspect` (Shannon entropy, magic bytes, hex dump), `tde diff` (text/hex/JSON/hash), `tde bench` |
-| 📁 **Recursive & Protect** | `-r` directory encode/decode & checksum manifests (`--verify`); `tde protect` (`.env`/JSON redact, HMAC seal, lock/unlock) |
-| 🔌 **Plugins, Aliases & Completions** | `tde alias`, SHA-256 trust-pinned `tde plugin`, and `tde completions bash|zsh|fish|powershell` |
+| 🔄 **Multi-Format Codecs**            | `base64`, `base64url`, `hex`, `base32`, `base85`, `ascii85`, `binary`, `--url`, `--strict`, `--ignore-garbage`                                               |
+| 🔑 **Hashing & Verification**         | Streaming `md5`, `sha1`, `sha224`, `sha256`, `sha384`, `sha512`, `sha3_*`, `blake2b`, `blake2s`, `shake_*`, `crc32`, `adler32`, `--hmac`, `--all`, `--check` |
+| 🪪 **JWT Decoder**                    | `tde jwt` decodes headers/payloads, checks `exp`/`iat`/`nbf` validity, verifies `HS256`/`HS384`/`HS512` HMAC signatures                                      |
+| 📋 **Clipboard Integration**          | `-C` / `--copy` and `-P` / `--paste` across Windows, macOS, and Linux                                                                                        |
+| ✂️ **Escape & Unescape**              | `url`, `html`, `xml`, `json`, `unicode`, `c`, `regex`, `shell`                                                                                               |
+| 🆔 **UUID Generator & Inspector**     | UUID `v1`, `v3`, `v4`, `v5`, and RFC 9562 `v7`, plus `--inspect`, `--compact`, `--urn`, `--upper`                                                            |
+| ⏱️ **Timestamp Converter**            | Auto-detect `s`/`ms`/`us`/`ns` epochs, ISO-8601, RFC 2822, timezones (`--tz`), relative deltas                                                               |
+| 🔍 **Auto-Detect**                    | `tde detect` and `tde decode -f auto` with confidence scoring & magic-byte checks                                                                            |
+| 🗜️ **Compression**                    | `gzip`, `zlib`, `deflate`, `bz2`, `lzma` with `--max-size` decompression-bomb protection                                                                     |
+| 🔐 **Password & Secret Gen**          | CSPRNG passwords, diceware passphrases, and API tokens (`secrets` module + entropy bits)                                                                     |
+| 🧩 **Chain & Batch**                  | `tde chain` multi-step pipelines (`--trace`), `--batch`/`--lines`, multi-file globs, JSON/CSV output                                                         |
+| 🖥️ **Interactive REPL** | `tde repl` with `$_` previous output chaining, inline pipe (`\|`) chaining, `set format/algo`, `copy`/`paste` |
+| 📊 **Inspect, Diff & Bench**          | `tde inspect` (Shannon entropy, magic bytes, hex dump), `tde diff` (text/hex/JSON/hash), `tde bench`                                                         |
+| 📁 **Recursive & Protect**            | `-r` directory encode/decode & checksum manifests (`--verify`); `tde protect` (`.env`/JSON redact, HMAC seal, lock/unlock)                                   |
+| 🔌 **Plugins, Aliases & Completions** | `tde alias`, SHA-256 trust-pinned `tde plugin`, and `tde completions` (`bash`, `zsh`, `fish`, `powershell`) |
 
 ---
 
@@ -85,6 +85,7 @@ tde --version
 ## 🚀 Quick Usage
 
 ### Encoding & Decoding
+
 ```bash
 tde encode "hello world"
 tde decode "aGVsbG8gd29ybGQ="
@@ -97,6 +98,7 @@ tde decode "68656c6c6f" -f auto
 ```
 
 ### Hashing, HMAC & Verification
+
 ```bash
 tde hash "hello world"
 tde hash "hello world" -a md5
@@ -106,12 +108,14 @@ tde hash "hello" --all
 ```
 
 ### JWT Decoder
+
 ```bash
 tde jwt "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." --secret mykey
 tde jwt -P --json
 ```
 
 ### Clipboard, Escape, UUID & Timestamp
+
 ```bash
 tde encode "copy me" -C
 tde decode -P
@@ -124,6 +128,7 @@ tde time "2026-01-01T00:00:00Z" -F unix
 ```
 
 ### Compression, Secrets, Pipelines & Batch
+
 ```bash
 tde compress -i payload.json -o payload.json.gz -a gzip
 tde decompress -i payload.json.gz -o payload.json
@@ -136,6 +141,7 @@ tde encode -f hex --batch --format-out json < items.txt
 ```
 
 ### Inspect, Diff, Bench & REPL
+
 ```bash
 tde inspect -i binary.dat --hexdump
 tde diff fileA.json fileB.json --mode json
@@ -145,6 +151,7 @@ tde repl
 ```
 
 ### Recursive Directories, Config Protection, Aliases, Plugins & Completions
+
 ```bash
 # Recursive directory encode/decode & manifest checksums
 tde encode -r -i ./src -o ./encoded --ext .b64
@@ -171,15 +178,15 @@ tde completions powershell --install
 
 ## 🔧 CLI Reference
 
-| Command | Summary |
-|---|---|
-| `encode` | Encode input (`base64`, `base64url`, `hex`, `base32`, `base85`, `ascii85`, `binary`), supports `-z`, `--batch`, `-r` |
-| `decode` | Decode input (including `-f auto`, `--strict`, `--ignore-garbage`, `--decompress`, `--batch`, `-r`) |
-| `hash` | Stream-hash files/strings, compute HMAC (`--hmac`), `--all`, `--check`, or recursive `--manifest`/`--verify` |
-| `jwt` | Decode JWT header/payload, analyze claim validity, and verify `HS256`/`HS384`/`HS512` signatures |
-| `escape` / `unescape` | Transform `url`, `html`, `xml`, `json`, `unicode`, `c`, `regex`, and `shell` strings |
-| `uuid` | Generate `v1`/`v3`/`v4`/`v5`/`v7` UUIDs or `--inspect` existing UUIDs |
-| `time` (`ts`) | Convert Unix epochs (`s`/`ms`/`us`/`ns`), ISO-8601, RFC 2822, and timezones |
+| Command               | Summary                                                                                                              |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `encode`              | Encode input (`base64`, `base64url`, `hex`, `base32`, `base85`, `ascii85`, `binary`), supports `-z`, `--batch`, `-r` |
+| `decode`              | Decode input (including `-f auto`, `--strict`, `--ignore-garbage`, `--decompress`, `--batch`, `-r`)                  |
+| `hash`                | Stream-hash files/strings, compute HMAC (`--hmac`), `--all`, `--check`, or recursive `--manifest`/`--verify`         |
+| `jwt`                 | Decode JWT header/payload, analyze claim validity, and verify `HS256`/`HS384`/`HS512` signatures                     |
+| `escape` / `unescape` | Transform `url`, `html`, `xml`, `json`, `unicode`, `c`, `regex`, and `shell` strings                                 |
+| `uuid`                | Generate `v1`/`v3`/`v4`/`v5`/`v7` UUIDs or `--inspect` existing UUIDs                                                |
+| `time` (`ts`)         | Convert Unix epochs (`s`/`ms`/`us`/`ns`), ISO-8601, RFC 2822, and timezones                                          |
 | `detect` | Rank candidate encodings, hashes, and magic headers |
 | `compress` / `decompress` | Compress/decompress `gzip`, `zlib`, `deflate`, `bz2`, `lzma` with `--max-size` guard |
 | `genpass` (`secret`) | Generate CSPRNG passwords, passphrases, and API tokens with entropy calculation |
@@ -187,7 +194,7 @@ tde completions powershell --install
 | `inspect` | Inspect Shannon entropy, charset, magic bytes, digests, and `--hexdump` |
 | `diff` | Compare text, binary hex, JSON structures, or hashes |
 | `bench` | Measure throughput (`MB/s`, `ops/s`) across codecs, hashes, and compression |
-| `repl` | Launch stateful interactive REPL with `$_` chaining and `|` piping |
+| `repl` | Launch stateful interactive REPL with `$_` chaining and inline pipe (`\|`) chaining |
 | `protect` | Redact, lock/unlock, HMAC-seal `.env`/JSON configs, and audit TDE store |
 | `alias` / `plugin` | Manage reusable aliases and SHA-256 trust-pinned plugins |
 | `completions` | Generate or `--install` Bash, Zsh, Fish, and PowerShell completions |
@@ -234,6 +241,7 @@ TDE-Tool/
 ## 📋 Changelog
 
 ### v2.0.0 — Tanishq Decoder & Encoder Toolkit
+
 - **New:** Modular architecture under `tde/` with 18 dedicated standard-library modules
 - **New:** `jwt`, `escape`/`unescape`, `uuid` (incl. RFC 9562 v7), `time`, `detect`, `genpass`, `compress`/`decompress`, `chain`, `inspect`, `diff`, `bench`, `repl`, `protect`, `alias`, `plugin`, and `completions`
 - **New:** Clipboard integration (`-C`/`--copy`, `-P`/`--paste`), `--batch`/`--lines`, recursive directory `-r` transforms & `--manifest`/`--verify`, HMAC & `--check` hashing, `base64url`/`ascii85`/`binary` codecs
@@ -241,12 +249,15 @@ TDE-Tool/
 - **Testing:** Added 39-test `unittest` suite under `tests/`
 
 ### v1.2.0 — Hash Generation
+
 - Added `hash` command with 12+ cryptographic hash algorithms and `-a` / `--algo`
 
 ### v1.1.0 — Multi-Format Encoding
+
 - Added `--format` / `-f` flag supporting `hex`, `base32`, and `base85`
 
 ### v1.0.0 — Initial Release
+
 - Base64 encoding & decoding with `--url`, `--strict`, `--ignore-garbage`, file I/O, and piping
 
 ---
@@ -261,6 +272,7 @@ Contributions are welcome!
 4. Open a Pull Request
 
 ### Guidelines
+
 - Use only the **Python standard library** — zero external runtime dependencies
 - Maintain **Python 3.7+** and cross-platform compatibility (Windows, Linux, macOS)
 
