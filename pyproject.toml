@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tde"
+dynamic = ["version"]
+description = "TDE — Tanishq Decoder & Encoder. A fast, modular, zero-dependency CLI toolkit for encoding, decoding, hashing, JWT inspection, and developer crypto utilities."
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.7"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Tanishq Zope", email = "tanishqzope5@gmail.com" },
+]
+keywords = [
+    "tde",
+    "cli",
+    "base64",
+    "hex",
+    "base32",
+    "base85",
+    "encoder",
+    "decoder",
+    "hash",
+    "jwt",
+    "uuid",
+    "timestamp",
+    "compression",
+    "security",
+    "cryptography",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Text Processing :: General",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/tanishqzope/TDE-Tool"
+Repository = "https://github.com/tanishqzope/TDE-Tool"
+Issues = "https://github.com/tanishqzope/TDE-Tool/issues"
+Changelog = "https://github.com/tanishqzope/TDE-Tool/blob/main/README.md#-changelog"
+PyPI = "https://pypi.org/project/tde/"
+
+[project.scripts]
+tde = "tde.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tde*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "tde.__version__" }

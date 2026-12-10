@@ -1,24 +1,26 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/TDE-v1.2.0-00C853?style=for-the-badge&logo=python&logoColor=white" alt="Version"/>
+  <a href="https://pypi.org/project/tde/"><img src="https://img.shields.io/pypi/v/tde?color=00C853&style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI Version"/></a>
   <img src="https://img.shields.io/badge/Python-3.7+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License"/>
+  <a href="https://github.com/tanishqzope/TDE-Tool/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License"/></a>
   <img src="https://img.shields.io/badge/Dependencies-Zero-success?style=for-the-badge" alt="Dependencies"/>
   <img src="https://img.shields.io/badge/Platform-Win%20%7C%20Linux%20%7C%20macOS-blue?style=for-the-badge" alt="Platform"/>
+  <a href="https://github.com/tanishqzope/TDE-Tool/actions/workflows/ci.yml"><img src="https://github.com/tanishqzope/TDE-Tool/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
 </p>
 
-<h1 align="center">🔐 TDE — Tanishq's Decoder, Encoder & Hasher</h1>
+<h1 align="center">🔐 TDE — Tanishq Decoder & Encoder</h1>
 
 <p align="center">
-  <strong>A fast, lightweight, dependency-free CLI tool for multi-format encoding, decoding & hashing.</strong><br/>
-  Supports <b>Base64</b>, <b>Hex</b>, <b>Base32</b>, <b>Base85</b>, and <b>12+ Hash Algorithms (SHA-256, MD5, Blake2, etc.)</b> — built purely with Python's standard libraries.
+  <strong>A fast, modular, zero-dependency CLI toolkit for encoding, decoding, hashing, JWT inspection, compression, secrets generation, pipelines, and data analysis.</strong><br/>
+  Built purely with Python's standard libraries — works seamlessly on Windows, Linux, and macOS.
 </p>
 
 <p align="center">
   <a href="#-features">Features</a> •
   <a href="#-installation">Installation</a> •
-  <a href="#-usage">Usage</a> •
-  <a href="#-supported-formats">Formats</a> •
-  <a href="#%EF%B8%8F-architecture">Architecture</a> •
+  <a href="#-quick-usage">Usage</a> •
+  <a href="#-cli-reference">CLI Reference</a> •
+  <a href="#%EF%B8%8F-package-architecture">Architecture</a> •
+  <a href="#-changelog">Changelog</a> •
   <a href="#-contributing">Contributing</a> •
   <a href="#-license">License</a>
 </p>
@@ -27,18 +29,23 @@
 
 ## ✨ Features
 
-| Feature | Description |
+| Category | Capabilities |
 |---|---|
-| 🔄 **Multi-Format Encoding** | Supports Base64, Hex, Base32, and Base85 encoding/decoding out of the box |
-| 🔑 **Hash Generation** | Instantly generate MD5, SHA-1, SHA-256, SHA-512, Blake2, and more |
-| 🚫 **Zero Dependencies** | Runs natively using only built-in Python libraries — nothing to install, nothing to break |
-| 🖥️ **Cross-Platform** | Works seamlessly on Command Prompt, PowerShell, Git Bash, WSL, and Linux/macOS terminals |
-| 📁 **File I/O** | Read from and write directly to files for handling large payloads or binaries |
-| 🌐 **URL-Safe Mode** | Seamlessly handle JSON Web Tokens (JWTs) and URL parameters with `-` `_` alphabet |
-| 🛡️ **Strict Validation** | Catch malformed data streams instantly with `--strict` mode (all formats) |
-| 🧹 **Garbage Collection** | Force-decode messy inputs by stripping invalid characters automatically |
-| 🔄 **Pipe Support** | Chain with other CLI tools via stdin/stdout piping |
-| 🎨 **Coloured Output** | ANSI colour support with automatic graceful degradation |
+| 🔄 **Multi-Format Codecs** | `base64`, `base64url`, `hex`, `base32`, `base85`, `ascii85`, `binary`, `--url`, `--strict`, `--ignore-garbage` |
+| 🔑 **Hashing & Verification** | Streaming `md5`, `sha1`, `sha224`, `sha256`, `sha384`, `sha512`, `sha3_*`, `blake2b`, `blake2s`, `shake_*`, `crc32`, `adler32`, `--hmac`, `--all`, `--check` |
+| 🪪 **JWT Decoder** | `tde jwt` decodes headers/payloads, checks `exp`/`iat`/`nbf` validity, verifies `HS256`/`HS384`/`HS512` HMAC signatures |
+| 📋 **Clipboard Integration** | `-C` / `--copy` and `-P` / `--paste` across Windows, macOS, and Linux |
+| ✂️ **Escape & Unescape** | `url`, `html`, `xml`, `json`, `unicode`, `c`, `regex`, `shell` |
+| 🆔 **UUID Generator & Inspector** | UUID `v1`, `v3`, `v4`, `v5`, and RFC 9562 `v7`, plus `--inspect`, `--compact`, `--urn`, `--upper` |
+| ⏱️ **Timestamp Converter** | Auto-detect `s`/`ms`/`us`/`ns` epochs, ISO-8601, RFC 2822, timezones (`--tz`), relative deltas |
+| 🔍 **Auto-Detect** | `tde detect` and `tde decode -f auto` with confidence scoring & magic-byte checks |
+| 🗜️ **Compression** | `gzip`, `zlib`, `deflate`, `bz2`, `lzma` with `--max-size` decompression-bomb protection |
+| 🔐 **Password & Secret Gen** | CSPRNG passwords, diceware passphrases, and API tokens (`secrets` module + entropy bits) |
+| 🧩 **Chain & Batch** | `tde chain` multi-step pipelines (`--trace`), `--batch`/`--lines`, multi-file globs, JSON/CSV output |
+| 🖥️ **Interactive REPL** | `tde repl` with `$_` previous output chaining, `|` piping, `set format/algo`, `copy`/`paste` |
+| 📊 **Inspect, Diff & Bench** | `tde inspect` (Shannon entropy, magic bytes, hex dump), `tde diff` (text/hex/JSON/hash), `tde bench` |
+| 📁 **Recursive & Protect** | `-r` directory encode/decode & checksum manifests (`--verify`); `tde protect` (`.env`/JSON redact, HMAC seal, lock/unlock) |
+| 🔌 **Plugins, Aliases & Completions** | `tde alias`, SHA-256 trust-pinned `tde plugin`, and `tde completions bash|zsh|fish|powershell` |
 
 ---
 
@@ -46,433 +53,223 @@
 
 > **Prerequisites:** Python 3.7 or higher
 
-### Quick Install
+### Quick Install ([PyPI](https://pypi.org/project/tde/))
 
 ```bash
 pip install tde
 ```
-Or
+
+To upgrade an existing installation:
+
+```bash
+pip install --upgrade tde
+```
+
+### Install from Source ([GitHub](https://github.com/tanishqzope/TDE-Tool))
+
 ```bash
 git clone https://github.com/tanishqzope/TDE-Tool.git
 cd TDE-Tool
 pip install .
 ```
 
-Once installed, the `tde` command is globally available from **any terminal**.
-
 ### Verify Installation
 
 ```bash
 tde --version
-# Output: TDE v1.2.0
+# TDE v2.0.0
 ```
 
 ---
 
-## 🎯 Supported Formats & Algorithms
+## 🚀 Quick Usage
 
-### Encoding Formats
-| Format | Flag | Alphabet | Use Case |
-|---|---|---|---|
-| **Base64** | `--format base64` *(default)* | `A-Z a-z 0-9 + /` | General-purpose encoding, email, MIME |
-| **Hex** | `--format hex` | `0-9 a-f` | Byte-level inspection, checksums, crypto |
-| **Base32** | `--format base32` | `A-Z 2-7` | Case-insensitive contexts, OTP secrets |
-| **Base85** | `--format base85` | ASCII 33–117 | Maximum density, PDF internals |
-
-### Hash Algorithms
-Supported via the `hash` command and `-a` / `--algo` flag:
-`md5`, `sha1`, `sha224`, `sha256` *(default)*, `sha384`, `sha512`, `sha3_224`, `sha3_256`, `sha3_384`, `sha3_512`, `blake2b`, `blake2s`.
-
-> **Shorthand:** Use `-f` instead of `--format` for brevity — e.g., `tde encode "data" -f hex`
-
----
-
-## 🚀 Usage
-
-### Basic Encoding & Decoding (Base64 — default)
-
+### Encoding & Decoding
 ```bash
-# Encode a string to Base64
 tde encode "hello world"
-# Output: aGVsbG8gd29ybGQ=
-
-# Decode a Base64 string
 tde decode "aGVsbG8gd29ybGQ="
-# Output: hello world
-```
-
-### 🔢 Hex Encoding
-
-```bash
-# Encode to hexadecimal
-tde encode "hello world" --format hex
-# Output: 68656c6c6f20776f726c64
-
-# Decode from hex
-tde decode "68656c6c6f20776f726c64" --format hex
-# Output: hello world
-```
-
-### 🔤 Base32 Encoding
-
-```bash
-# Encode to Base32
-tde encode "hello world" --format base32
-# Output: NBSWY3DPEB3W64TMMQ======
-
-# Decode from Base32
-tde decode "NBSWY3DPEB3W64TMMQ======" --format base32
-# Output: hello world
-```
-
-### 📦 Base85 Encoding
-
-```bash
-# Encode to Base85 (Ascii85)
-tde encode "hello world" --format base85
-# Output: Xk~0{Zv
-
-# Decode from Base85
-tde decode "Xk~0{Zv" --format base85
-# Output: hello world
-```
-
-### 🔑 Hashing
-
-Generate cryptographic hashes for any input:
-
-```bash
-# SHA-256 (default)
-tde hash "hello world"
-# Output: b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9
-
-# MD5 Hash
-tde hash "hello world" --algo md5
-# Output: 5eb63bbbe01eeed093cb22bb8f5acdc3
-
-# Hash a file (e.g. SHA-512)
-tde hash -i image.png -a sha512
-```
-
-### 🌐 URL-Safe Mode (`--url`)
-
-Generate Base64 strings safe for web transit — replaces `+`/`/` with `-`/`_` and strips `=` padding. Perfect for **JWTs** and **URL parameters**.
-
-```bash
-tde encode "https://example.com/api?token=abc" --url
-# Output: aHR0cHM6Ly9leGFtcGxlLmNvbS9hcGk_dG9rZW49YWJj
-```
-
-> ⚠️ `--url` only applies to `--format base64` (the default).
-
-### 🛡️ Strict Mode (`--strict`)
-
-Forces the tool to **halt immediately** with a clear error if the input contains any invalid characters for the selected format.
-
-```bash
-# Strict Base64 decode
+tde encode "hello world" -f hex
+tde encode "hello world" -f base64url
+tde encode "hello world" -f binary
 tde decode "aGVsbG8gd2!9ybGQ=" --strict
-# Error: Strict mode: invalid Base64 character(s) found: '!'
-
-# Strict Hex decode
-tde decode "68656c6c6fZZ" --format hex --strict
-# Error: Strict mode: invalid hex character(s) found: 'Z'
-```
-
-### 🧹 Ignore Garbage (`--ignore-garbage`)
-
-Strips whitespace, newlines, and invalid characters before decoding — perfect for messy copy-paste inputs.
-
-```bash
 tde decode "aGVsbG8  gd 29ybGQ=" --ignore-garbage
-# Output: hello world
+tde decode "68656c6c6f" -f auto
 ```
 
-### 📁 File Operations
-
-Read a payload from a file and write the decoded output to a new file:
-
+### Hashing, HMAC & Verification
 ```bash
-# Encode a file's contents
-tde encode -i secret.txt -o encoded_payload.txt
-
-# Decode back to original
-tde decode -i encoded_payload.txt -o original.txt
-
-# Hex-encode a binary file
-tde encode -i image.png -o image_hex.txt --format hex
+tde hash "hello world"
+tde hash "hello world" -a md5
+tde hash -i release.zip -a sha256 --check <expected_hex>
+tde hash "payload" --hmac "my-secret" -a sha256
+tde hash "hello" --all
 ```
 
-### 🔄 Piping Support
-
-Chain TDE with other CLI tools:
-
+### JWT Decoder
 ```bash
-# Pipe from echo
-echo "sensitive data" | tde encode
-
-# Chain with curl
-curl -s https://api.example.com/data | tde decode
-
-# Pipe between TDE commands (round-trip)
-echo "hello" | tde encode | tde decode
-
-# Round-trip hex verification
-echo "hello" | tde encode -f hex | tde decode -f hex
+tde jwt "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." --secret mykey
+tde jwt -P --json
 ```
 
-### 📋 Full Help Menu
-
+### Clipboard, Escape, UUID & Timestamp
 ```bash
-tde --help
+tde encode "copy me" -C
+tde decode -P
+tde escape "hello <world>&1" -t html
+tde unescape "hello%20world" -t url
+tde uuid -V v7 -n 3
+tde uuid --inspect <uuid>
+tde time 1700000000 --tz +05:30
+tde time "2026-01-01T00:00:00Z" -F unix
 ```
 
-```
-  +========================================+
-  |  TDE -- The Data Encoder / Decoder     |
-  |  v1.2.0  |  Encoder, Decoder & Hasher |
-  +========================================+
-
-positional arguments:
-  {encode,decode,hash} Operation to perform: 'encode', 'decode', or 'hash'.
-  data               Inline string payload (optional if using -i or stdin).
-
-I/O options:
-  -i, --input FILE   Read payload from FILE instead of stdin/args.
-  -o, --output FILE  Write result to FILE instead of stdout.
-
-Encoding format:
-  -f, --format FMT   Encoding format: base64 (default), hex, base32, base85.
-
-Hash options:
-  -a, --algo ALGO    Hash algorithm to use (default: sha256).
-
-Advanced modifiers:
-  --url              Use URL-safe Base64 alphabet (- _ instead of + /).
-  --strict           Halt with an error on any invalid character.
-  --ignore-garbage   Strip whitespace and invalid characters before decoding.
+### Compression, Secrets, Pipelines & Batch
+```bash
+tde compress -i payload.json -o payload.json.gz -a gzip
+tde decompress -i payload.json.gz -o payload.json
+tde encode "repeat repeat repeat" -z gzip
+tde genpass --length 24 --exclude-ambiguous
+tde genpass --words 6 --capitalize
+tde genpass --token urlsafe --prefix sk_live_
+tde chain "hello world" -s "compress:gzip | encode:base64 --url | escape:url" --trace
+tde encode -f hex --batch --format-out json < items.txt
 ```
 
----
-
-## 🏗️ Architecture
-
-### High-Level Overview
-
-```
-┌──────────────────────────────────────────────────────────────────┐
-│                    tde <command> [data] [flags]                   │
-└──────────────────┬───────────────────────────────────────────────┘
-                   │
-                   ▼
-┌──────────────────────────────────────────────────────────────────┐
-│                    1. ARGUMENT PARSER (argparse)                 │
-│  ┌─────────┐   ┌─────────┐   ┌────────┐   ┌─────────────────┐   │
-│  │ command │   │  data   │   │ flags  │   │   I/O options   │   │
-│  │encode/  │   │(inline) │   │--url   │   │ -i input file   │   │
-│  │decode   │   │         │   │--strict│   │ -o output file  │   │
-│  │         │   │         │   │-f fmt  │   │                 │   │
-│  └────┬────┘   └────┬────┘   └───┬────┘   └────────┬────────┘   │
-└───────┼──────────────┼───────────┼──────────────────┼────────────┘
-        │              │           │                  │
-        ▼              ▼           │                  │
-┌──────────────────────────────────┼──────────────────┼────────────┐
-│          2. INPUT ROUTER         │                  │            │
-│  Priority Hierarchy:             │                  │            │
-│  ┌──────────────────────┐        │                  │            │
-│  │ 1. File  (-i flag)   │◄───────┼──────────────────┘            │
-│  │ 2. Stdin (piped)     │        │                               │
-│  │ 3. Arg   (inline)    │        │                               │
-│  └──────────┬───────────┘        │                               │
-└─────────────┼────────────────────┼───────────────────────────────┘
-              │                    │
-              ▼                    ▼
-┌──────────────────────────────────────────────────────────────────┐
-│                  3. FORMAT DISPATCHER                             │
-│  ┌─────────────────────────────────────────────────────────────┐ │
-│  │  -f base64 (default)  ──► Base64 encode/decode engine       │ │
-│  │  -f hex               ──► Hex encode/decode engine          │ │
-│  │  -f base32            ──► Base32 encode/decode engine       │ │
-│  │  -f base85            ──► Base85 encode/decode engine       │ │
-│  └─────────────────────────────────────────────────────────────┘ │
-│                                                                   │
-│  ┌─ ENCODE ──────────────────────────────────────────────────┐   │
-│  │  base64:  b64encode() / urlsafe_b64encode()               │   │
-│  │  hex:     binascii.hexlify()                              │   │
-│  │  base32:  b32encode()                                     │   │
-│  │  base85:  b85encode()                                     │   │
-│  └───────────────────────────────────────────────────────────┘   │
-│                                                                   │
-│  ┌─ DECODE ──────────────────────────────────────────────────┐   │
-│  │  --strict?          ──► regex validate per format          │   │
-│  │  --ignore-garbage?  ──► regex strip invalid chars          │   │
-│  │  base64:  b64decode() / urlsafe_b64decode()               │   │
-│  │  hex:     binascii.unhexlify()                            │   │
-│  │  base32:  b32decode()                                     │   │
-│  │  base85:  b85decode()                                     │   │
-│  └───────────────────────────────────────────────────────────┘   │
-└──────────────────────────┬───────────────────────────────────────┘
-                           │
-                           ▼
-┌──────────────────────────────────────────────────────────────────┐
-│                    4. OUTPUT ROUTER                               │
-│  ┌───────────────────────────────────────────────────────────┐   │
-│  │  -o flag set?  ──► Write bytes to file                    │   │
-│  │  (default)     ──► Print to stdout                        │   │
-│  └───────────────────────────────────────────────────────────┘   │
-└──────────────────────────────────────────────────────────────────┘
+### Inspect, Diff, Bench & REPL
+```bash
+tde inspect -i binary.dat --hexdump
+tde diff fileA.json fileB.json --mode json
+tde diff "hello" "<sha256_hex>" -a sha256 --check-digest
+tde bench --size 256KB -n 10
+tde repl
 ```
 
-### Data Flow
+### Recursive Directories, Config Protection, Aliases, Plugins & Completions
+```bash
+# Recursive directory encode/decode & manifest checksums
+tde encode -r -i ./src -o ./encoded --ext .b64
+tde decode -r -i ./encoded -o ./restored --ext .b64
+tde hash -r ./dist -o SHA256SUMS
+tde hash --verify SHA256SUMS -i ./dist
 
-```
-User Input ──► Argument Parser ──► Input Router ──► Format Dispatcher ──► Output Router
-                    │                    │                  │                   │
-               Parse command        Read from:         Apply format:       Deliver to:
-               & flags             • File (-i)        • base64 (default)  • File (-o)
-                                   • Stdin (pipe)     • hex               • Stdout
-                                   • Inline arg       • base32
-                                                      • base85
-                                                      + modifiers:
-                                                        --url --strict
-                                                        --ignore-garbage
-```
+# Protect .env / config.json and audit ~/.config/tde
+tde protect redact -i .env
+tde protect lock -i .env -o .env.locked
+tde protect unlock -i .env.locked
+tde protect seal .env
+tde protect verify .env
+tde protect audit
 
-### Module Structure
-
-```
-TDE-Tool/
-├── .github/
-│   └── workflows/
-│       └── publish.yml  # PyPI auto-publish on release
-├── .gitignore           # Git ignore rules
-├── LICENSE              # MIT License
-├── README.md            # This file
-├── setup.py             # Installer with console_scripts entry point
-└── tde/                 # Main package
-    ├── __init__.py      # Version constant (__version__ = "1.1.0")
-    └── cli.py           # Complete CLI implementation
-                         #   ├── ANSI colour helpers
-                         #   ├── Banner & help formatter
-                         #   ├── _acquire_input()        → Input Router
-                         #   ├── _encode_base64()        → Base64 encoder
-                         #   ├── _encode_hex()           → Hex encoder
-                         #   ├── _encode_base32()        → Base32 encoder
-                         #   ├── _encode_base85()        → Base85 encoder
-                         #   ├── _encode()               → Format dispatcher (encode)
-                         #   ├── _decode_base64()        → Base64 decoder
-                         #   ├── _decode_hex()           → Hex decoder
-                         #   ├── _decode_base32()        → Base32 decoder
-                         #   ├── _decode_base85()        → Base85 decoder
-                         #   ├── _decode()               → Format dispatcher (decode)
-                         #   ├── _emit()                 → Output Router
-                         #   └── main()                  → Entry point
+# Aliases, SHA-256 trust-pinned plugins, and shell completions
+tde alias add b64u "encode -f base64 --url"
+tde b64u "hello"
+tde plugin install ./my_plugin.py --trust
+tde completions powershell --install
 ```
 
 ---
 
 ## 🔧 CLI Reference
 
-| Argument | Type | Description |
-|---|---|---|
-| `encode` | Command | Convert input using the selected format |
-| `decode` | Command | Decode encoded data back to original |
-| `hash` | Command | Generate a cryptographic hash of the input |
-| `<data>` | Positional | Inline string payload |
-| `-i`, `--input` | Flag | Read payload from a file |
-| `-o`, `--output` | Flag | Write result to a file |
-| `-f`, `--format` | Option | Encoding format: `base64` *(default)*, `hex`, `base32`, `base85` |
-| `-a`, `--algo` | Option | Hash algorithm (for `hash` command): `sha256` *(default)*, `md5`, etc. |
-| `-v`, `--version` | Flag | Show version (`TDE v1.2.0`) |
-| `-h`, `--help` | Flag | Show help menu with examples |
-| `--url` | Modifier | Use URL-safe Base64 alphabet (Base64 only) |
-| `--strict` | Modifier | Error on invalid characters (all formats) |
-| `--ignore-garbage` | Modifier | Strip invalid characters before decoding |
+| Command | Summary |
+|---|---|
+| `encode` | Encode input (`base64`, `base64url`, `hex`, `base32`, `base85`, `ascii85`, `binary`), supports `-z`, `--batch`, `-r` |
+| `decode` | Decode input (including `-f auto`, `--strict`, `--ignore-garbage`, `--decompress`, `--batch`, `-r`) |
+| `hash` | Stream-hash files/strings, compute HMAC (`--hmac`), `--all`, `--check`, or recursive `--manifest`/`--verify` |
+| `jwt` | Decode JWT header/payload, analyze claim validity, and verify `HS256`/`HS384`/`HS512` signatures |
+| `escape` / `unescape` | Transform `url`, `html`, `xml`, `json`, `unicode`, `c`, `regex`, and `shell` strings |
+| `uuid` | Generate `v1`/`v3`/`v4`/`v5`/`v7` UUIDs or `--inspect` existing UUIDs |
+| `time` (`ts`) | Convert Unix epochs (`s`/`ms`/`us`/`ns`), ISO-8601, RFC 2822, and timezones |
+| `detect` | Rank candidate encodings, hashes, and magic headers |
+| `compress` / `decompress` | Compress/decompress `gzip`, `zlib`, `deflate`, `bz2`, `lzma` with `--max-size` guard |
+| `genpass` (`secret`) | Generate CSPRNG passwords, passphrases, and API tokens with entropy calculation |
+| `chain` | Execute multi-step transform pipelines with `--trace` |
+| `inspect` | Inspect Shannon entropy, charset, magic bytes, digests, and `--hexdump` |
+| `diff` | Compare text, binary hex, JSON structures, or hashes |
+| `bench` | Measure throughput (`MB/s`, `ops/s`) across codecs, hashes, and compression |
+| `repl` | Launch stateful interactive REPL with `$_` chaining and `|` piping |
+| `protect` | Redact, lock/unlock, HMAC-seal `.env`/JSON configs, and audit TDE store |
+| `alias` / `plugin` | Manage reusable aliases and SHA-256 trust-pinned plugins |
+| `completions` | Generate or `--install` Bash, Zsh, Fish, and PowerShell completions |
 
-> ⚠️ `--strict` and `--ignore-garbage` are **mutually exclusive** — they cannot be used together.
-
-> ⚠️ `--url` only applies to `--format base64`.
+Shared flags across I/O commands: `-i/--input`, `-o/--output`, `-C/--copy`, `-P/--paste`, `--json`, `--raw`, `-q/--quiet`.
 
 ---
 
-## 🎯 Use Cases
+## 🏗️ Package Architecture
 
-| Scenario | Command |
-|---|---|
-| 🔑 Encode API keys for config files | `tde encode "sk-abc123secret"` |
-| 🌐 Generate URL-safe JWT tokens | `tde encode "payload" --url` |
-| 📧 Decode email attachments | `tde decode -i attachment.b64 -o file.pdf` |
-| 🧪 Validate Base64 integrity | `tde decode "data..." --strict` |
-| 📋 Clean up messy copy-paste | `tde decode "broken data" --ignore-garbage` |
-| 🔄 Round-trip verification | `echo "test" \| tde encode \| tde decode` |
-| 🔍 Inspect binary as hex | `tde encode -i binary.dat -f hex` |
-| 🔐 Encode OTP secrets (Base32) | `tde encode "secret" -f base32` |
-| 📄 Compact binary (Base85) | `tde encode -i data.bin -f base85` |
-| 🔢 Hex round-trip | `echo "test" \| tde encode -f hex \| tde decode -f hex` |
-| 🔑 Hash a password | `tde hash "mypassword" -a sha512` |
-| 📁 Checksum a file | `tde hash -i release.zip -a sha256` |
+```text
+TDE-Tool/
+├── .github/workflows/
+│   ├── ci.yml            # Cross-platform test & install CI
+│   └── publish.yml       # PyPI Trusted Publishing on release
+├── pyproject.toml        # PEP 517/621 package metadata
+├── setup.py              # Backwards-compatible setup shim
+├── MANIFEST.in           # Source distribution manifest
+├── tde/
+│   ├── __init__.py       # Version constant (__version__ = "2.0.0")
+│   ├── __main__.py       # python -m tde entrypoint
+│   ├── cli.py            # Subcommand parser, shared I/O flags, alias dispatch
+│   ├── ui.py             # ANSI colors, TdeError, tables, size parser
+│   ├── clipboard.py      # Cross-platform Win32 / macOS / Linux clipboard
+│   ├── io_utils.py       # Input/output router (file, clipboard, inline, stdin, JSON)
+│   ├── codecs.py         # Base64, Base64URL, Hex, Base32, Base85, Ascii85, Binary, Detect
+│   ├── hashing.py        # Streaming cryptographic hashes, HMAC, SHAKE, CRC32, check
+│   ├── jwt_tool.py       # JWT parser, claim expiry checks, HMAC verification
+│   ├── strings.py        # Escape/unescape, UUID v1/3/4/5/7, timestamp converter
+│   ├── secrets_gen.py    # CSPRNG password, passphrase, and API token generator
+│   ├── compression.py    # gzip, zlib, deflate, bz2, lzma with bomb protection
+│   ├── pipeline.py       # Chain transforms, batch lines/files, recursive directory ops
+│   ├── analysis.py       # Data inspection, diff modes, throughput benchmarks
+│   ├── repl.py           # Interactive cmd.Cmd REPL with $_ and | piping
+│   ├── config.py         # Protected ~/.config/tde persistence + `tde protect`
+│   ├── plugins.py        # Alias store + SHA-256 verified plugin loader
+│   └── completions.py    # Bash, Zsh, Fish, and PowerShell completion generator
+└── tests/
+    └── test_*.py         # Zero-dependency stdlib unittest suite
+```
 
 ---
 
 ## 📋 Changelog
 
+### v2.0.0 — Tanishq Decoder & Encoder Toolkit
+- **New:** Modular architecture under `tde/` with 18 dedicated standard-library modules
+- **New:** `jwt`, `escape`/`unescape`, `uuid` (incl. RFC 9562 v7), `time`, `detect`, `genpass`, `compress`/`decompress`, `chain`, `inspect`, `diff`, `bench`, `repl`, `protect`, `alias`, `plugin`, and `completions`
+- **New:** Clipboard integration (`-C`/`--copy`, `-P`/`--paste`), `--batch`/`--lines`, recursive directory `-r` transforms & `--manifest`/`--verify`, HMAC & `--check` hashing, `base64url`/`ascii85`/`binary` codecs
+- **Fixed:** Empty-string (`""`) input handling, `stdin` blocking when inline payload is provided, non-ASCII `--strict` checks, lowercase Base32 validation, Base85 strict/garbage handling, and streaming file hashing
+- **Testing:** Added 39-test `unittest` suite under `tests/`
+
 ### v1.2.0 — Hash Generation
-- **New:** Added `hash` command for cryptographic hashing
-- **New:** Support for 12+ hash algorithms including `sha256`, `md5`, `blake2b`, etc.
-- **New:** Added `-a` / `--algo` flag for selecting hash algorithms
+- Added `hash` command with 12+ cryptographic hash algorithms and `-a` / `--algo`
 
 ### v1.1.0 — Multi-Format Encoding
-
-- **New:** Added `--format` / `-f` flag with support for `hex`, `base32`, and `base85` encoding
-- **New:** Per-format strict validation and garbage stripping
-- **New:** Dedicated encode/decode engines for each format
-- **Improved:** Banner updated to reflect multi-format capability
-- **Improved:** Help text with examples for all formats
-- **Backwards-compatible:** Default format remains `base64`; all existing commands work unchanged
+- Added `--format` / `-f` flag supporting `hex`, `base32`, and `base85`
 
 ### v1.0.0 — Initial Release
-
-- Base64 encoding & decoding
-- URL-safe mode (`--url`)
-- Strict validation (`--strict`)
-- Garbage stripping (`--ignore-garbage`)
-- File I/O (`-i`, `-o`)
-- Pipe support (stdin/stdout)
-- ANSI coloured output
+- Base64 encoding & decoding with `--url`, `--strict`, `--ignore-garbage`, file I/O, and piping
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Here's how you can help:
+Contributions are welcome!
 
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/awesome-feature`)
-3. **Commit** your changes (`git commit -m "Add awesome feature"`)
-4. **Push** to the branch (`git push origin feature/awesome-feature`)
-5. **Open** a Pull Request
+1. Fork [tanishqzope/TDE-Tool](https://github.com/tanishqzope/TDE-Tool)
+2. Create a feature branch (`git checkout -b feature/your-feature`)
+3. Run the test suite: `python -m unittest discover -s tests -v`
+4. Open a Pull Request
 
 ### Guidelines
-
-- Use only Python standard library — **no external dependencies**
-- Maintain cross-platform compatibility
-- Add comments for complex logic
-- Test on both Windows and Linux/macOS
+- Use only the **Python standard library** — zero external runtime dependencies
+- Maintain **Python 3.7+** and cross-platform compatibility (Windows, Linux, macOS)
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
----
+MIT License — see [LICENSE](https://github.com/tanishqzope/TDE-Tool/blob/main/LICENSE).
 
 ## 👤 Author
 
-**Tanishq Zope** — [@tanishqzope](https://github.com/tanishqzope)
-
----
-
-<p align="center">
-  <sub>Built with ❤️ and pure Python. No dependencies were harmed in the making of this tool.</sub>
-</p>
+**Tanishq Zope** — [@tanishqzope](https://github.com/tanishqzope) · [PyPI (`tde`)](https://pypi.org/project/tde/)
